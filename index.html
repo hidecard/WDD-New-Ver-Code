@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="userName" placeholder="Enter your name">
+    <button onclick="handleButtonClick()">Say Hello</button>
+    <p id="displayArea"></p>
+
+    <button onclick="btnClick('Hello JS')">Click Me</button>
+
+    <h1 id="myHeading">This text will change color!</h1>
+
+    <button onclick="changeColor('red')">Red</button>
+    <button onclick="changeColor('blue')">Blue</button>
+    <button onclick="changeColor('#2ecc71')">Green</button>
+    <script>
+        // 1. The function with a parameter
+            function greetUser(name) {
+            return "Hello, " + name + "! Welcome to the site.";
+            }
+
+            // 2. The handler function that connects HTML to the logic
+            function handleButtonClick() {
+                const inputVal = document.getElementById("userName").value;
+                const message = greetUser(inputVal); // Passing argument to parameter
+                
+                document.getElementById("displayArea").innerText = message;
+            }
+
+            function btnClick(data) {
+                alert(data)
+            }
+            function changeColor(newColor) {
+                // 1. Find the element you want to change
+                const element = document.getElementById("myHeading");
+                
+                // 2. Change its style property
+                element.style.color = newColor;
+            }
+    </script>
+</body>
+</html>
