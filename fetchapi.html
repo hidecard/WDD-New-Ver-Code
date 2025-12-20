@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch API Example</title>
+</head>
+<body>
+
+<button onclick="loadUsers()">Load Users</button>
+<ul id="userList"></ul>
+
+<script>
+async function loadUsers() {
+    const userList = document.getElementById("userList");
+    userList.innerHTML = "Loading...";
+
+    try {
+        const response = await fetch("https://api.github.com/users");
+
+        if (!response.ok) {
+            throw new Error("HTTP Error: " + response.status);
+        }
+
+        const users = await response.json();
+        userList.innerHTML = "";
+
+        users.forEach(user => {
+            const li = document.createElement("li");
+            li.textContent = user.login;
+            userList.appendChild(li);
+        });
+
+    } catch (error) {
+        console.error(error);
+        userList.innerHTML = "Failed to load users";
+    }
+}
+</script>
+
+</body>
+</html>
